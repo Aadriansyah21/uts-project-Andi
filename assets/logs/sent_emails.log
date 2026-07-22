@@ -1,0 +1,367 @@
+============================================================
+TIMESTAMP : 2026-07-20 11:57:23
+TO        : admin_test@example.com
+SUBJECT   : Verifikasi Akun Laundry
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo admin_test,
+
+Terima kasih telah mendaftar di Sistem Laundry. Silakan klik link di bawah ini untuk memverifikasi akun Anda:
+
+Verifikasi Akun
+
+Atau buka link berikut:
+http://localhost/uts-project-andi/verify.php?token=a843fc09dc7edf1e30d7e4229052e4da
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo admin_test,<br><br>Terima kasih telah mendaftar di Sistem Laundry. Silakan klik link di bawah ini untuk memverifikasi akun Anda:<br><br><a href='http://localhost/uts-project-andi/verify.php?token=a843fc09dc7edf1e30d7e4229052e4da' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Verifikasi Akun</a><br><br>Atau buka link berikut:<br>http://localhost/uts-project-andi/verify.php?token=a843fc09dc7edf1e30d7e4229052e4da<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 11:57:23
+TO        : admin_test@example.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo admin_test,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo admin_test,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=57dd86f0bc0a4283b8eca0a537869f8f' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 11:57:36
+TO        : admin_test@example.com
+SUBJECT   : Verifikasi Akun Laundry
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo admin_test,
+
+Terima kasih telah mendaftar di Sistem Laundry. Silakan klik link di bawah ini untuk memverifikasi akun Anda:
+
+Verifikasi Akun
+
+Atau buka link berikut:
+http://localhost/uts-project-andi/verify.php?token=1f541cfaaf56deebc39c1d40cd1f0338
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo admin_test,<br><br>Terima kasih telah mendaftar di Sistem Laundry. Silakan klik link di bawah ini untuk memverifikasi akun Anda:<br><br><a href='http://localhost/uts-project-andi/verify.php?token=1f541cfaaf56deebc39c1d40cd1f0338' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Verifikasi Akun</a><br><br>Atau buka link berikut:<br>http://localhost/uts-project-andi/verify.php?token=1f541cfaaf56deebc39c1d40cd1f0338<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 11:57:37
+TO        : admin_test@example.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo admin_test,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo admin_test,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=c36db0e0962b7c1cd5437184697cd915' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 13:55:31
+TO        : andiadrian890@gmail.com
+SUBJECT   : Test Email Laundry
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+This is a test email sent from UTS Project Andi.
+
+============================================================
+[HTML SOURCE] :
+This is a test email sent from UTS Project Andi.
+============================================================
+TIMESTAMP : 2026-07-20 13:57:54
+TO        : andiadrian890@gmail.com
+SUBJECT   : [Sistem Laundry] Login Berhasil - 20/07/2026 13:57
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+
+                
+                    
+                        &#x1F510; Notifikasi Login
+                        Sistem Laundry Modern
+
+                    
+                    
+                        Halo andiadrian890,
+
+                        &#x1F44B; Anda baru saja berhasil login ke Sistem Laundry.
+
+                        
+                            
+                                &#x1F464; Usernameandiadrian890
+                                &#x23F0; Waktu Login20 July 2026, 13:57:33
+                                &#x1F511; MetodeGoogle SSO
+                            
+                        
+                        Jika bukan Anda, segera hubungi administrator.
+
+                    
+                
+
+============================================================
+[HTML SOURCE] :
+
+                <div style='font-family:Arial,sans-serif;max-width:580px;margin:0 auto;'>
+                    <div style='background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:22px 20px;border-radius:12px 12px 0 0;text-align:center;'>
+                        <h2 style='color:white;margin:0;'>&#x1F510; Notifikasi Login</h2>
+                        <p style='color:rgba(255,255,255,0.8);margin:6px 0 0;font-size:13px;'>Sistem Laundry Modern</p>
+                    </div>
+                    <div style='background:#f8fafc;padding:28px;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;'>
+                        <p style='font-size:15px;color:#1e293b;'>Halo <strong>andiadrian890</strong>,</p>
+                        <p style='color:#2563eb;'>&#x1F44B; Anda baru saja berhasil login ke Sistem Laundry.</p>
+                        <div style='background:#e0e7ff;border-left:4px solid #4f46e5;padding:14px 18px;border-radius:8px;margin:18px 0;'>
+                            <table style='width:100%;font-size:13px;'>
+                                <tr><td style='color:#64748b;padding:3px 0;width:120px;'>&#x1F464; Username</td><td style='font-weight:600;color:#1e293b;'>andiadrian890</td></tr>
+                                <tr><td style='color:#64748b;padding:3px 0;'>&#x23F0; Waktu Login</td><td style='font-weight:600;color:#1e293b;'>20 July 2026, 13:57:33</td></tr>
+                                <tr><td style='color:#64748b;padding:3px 0;'>&#x1F511; Metode</td><td style='font-weight:600;color:#1e293b;'>Google SSO</td></tr>
+                            </table>
+                        </div>
+                        <p style='color:#64748b;font-size:12px;'>Jika bukan Anda, segera hubungi administrator.</p>
+                    </div>
+                </div>
+============================================================
+TIMESTAMP : 2026-07-20 13:58:37
+TO        : andiadrian890@gmail.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo andi,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo andi,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=3b38fdf8312139629ce08a2876295630' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 13:59:23
+TO        : andiadrian890@gmail.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo andi,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo andi,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=2437b57a1d3077ee3e2803fbe6c9a70b' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 14:05:22
+TO        : andiadrian890@gmail.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo andi,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo andi,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=babb16390507077066f6d8205b944f74' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 14:16:49
+TO        : andiadrian890@gmail.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo andi,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo andi,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://192.168.1.9/uts-project-andi/reset_password.php?token=b04c5918d52830854ed100537a2e24b9' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 14:17:05
+TO        : andiadrian890@gmail.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo andi,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo andi,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=ba8dc85c9b6d62529c759d0cbb23cf7a' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-20 14:18:21
+TO        : andiadrian890@gmail.com
+SUBJECT   : [Sistem Laundry] Login Berhasil - 20/07/2026 14:18
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+
+                
+                    
+                        &#x1F510; Notifikasi Login
+                        Sistem Laundry Modern
+
+                    
+                    
+                        Halo andiadrian890,
+
+                        &#x1F44B; Anda baru saja berhasil login ke Sistem Laundry.
+
+                        
+                            
+                                &#x1F464; Usernameandiadrian890
+                                &#x23F0; Waktu Login20 July 2026, 14:18:00
+                                &#x1F511; MetodeGoogle SSO
+                            
+                        
+                        Jika bukan Anda, segera hubungi administrator.
+
+                    
+                
+
+============================================================
+[HTML SOURCE] :
+
+                <div style='font-family:Arial,sans-serif;max-width:580px;margin:0 auto;'>
+                    <div style='background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:22px 20px;border-radius:12px 12px 0 0;text-align:center;'>
+                        <h2 style='color:white;margin:0;'>&#x1F510; Notifikasi Login</h2>
+                        <p style='color:rgba(255,255,255,0.8);margin:6px 0 0;font-size:13px;'>Sistem Laundry Modern</p>
+                    </div>
+                    <div style='background:#f8fafc;padding:28px;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;'>
+                        <p style='font-size:15px;color:#1e293b;'>Halo <strong>andiadrian890</strong>,</p>
+                        <p style='color:#2563eb;'>&#x1F44B; Anda baru saja berhasil login ke Sistem Laundry.</p>
+                        <div style='background:#e0e7ff;border-left:4px solid #4f46e5;padding:14px 18px;border-radius:8px;margin:18px 0;'>
+                            <table style='width:100%;font-size:13px;'>
+                                <tr><td style='color:#64748b;padding:3px 0;width:120px;'>&#x1F464; Username</td><td style='font-weight:600;color:#1e293b;'>andiadrian890</td></tr>
+                                <tr><td style='color:#64748b;padding:3px 0;'>&#x23F0; Waktu Login</td><td style='font-weight:600;color:#1e293b;'>20 July 2026, 14:18:00</td></tr>
+                                <tr><td style='color:#64748b;padding:3px 0;'>&#x1F511; Metode</td><td style='font-weight:600;color:#1e293b;'>Google SSO</td></tr>
+                            </table>
+                        </div>
+                        <p style='color:#64748b;font-size:12px;'>Jika bukan Anda, segera hubungi administrator.</p>
+                    </div>
+                </div>
+============================================================
+TIMESTAMP : 2026-07-22 08:10:18
+TO        : andiadrian890@gmail.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo andi,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo andi,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=3e0fa812701ca3b8a257986333ace818' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern
+============================================================
+TIMESTAMP : 2026-07-22 08:10:55
+TO        : andiadrian890@gmail.com
+SUBJECT   : Reset Kata Sandi Akun Laundry Anda
+STATUS    : SIMULATED (SMTP NOT CONFIGURED OR FAILED)
+============================================================
+CONTENT   :
+Halo andi,
+
+Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:
+
+Reset Password
+
+Tautan ini akan kedaluwarsa dalam 1 jam.
+
+Jika Anda tidak meminta ini, abaikan email ini.
+
+Salam,
+Sistem Laundry Modern
+
+============================================================
+[HTML SOURCE] :
+Halo andi,<br><br>Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk mengatur kata sandi baru:<br><br><a href='http://localhost/uts-project-andi/reset_password.php?token=0b0e671b09795d006d260526be72dc5c' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Reset Password</a><br><br>Tautan ini akan kedaluwarsa dalam 1 jam.<br><br>Jika Anda tidak meminta ini, abaikan email ini.<br><br>Salam,<br>Sistem Laundry Modern

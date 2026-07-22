@@ -32,6 +32,27 @@ if ($res) {
 // Fetch recent 5 transactions
 $recent_transactions = mysqli_query($conn, "SELECT * FROM transaksi ORDER BY id DESC LIMIT 5");
 
+// Fetch chart data: Earnings by Service (initialize all service categories so a wave curve is drawn)
+$earnings_by_service = ['Setrika' => 0, 'Cuci Setrika' => 0, 'Cuci Kering' => 0];
+$res_service = mysqli_query($conn, "SELECT layanan, SUM(total) as total FROM transaksi GROUP BY layanan");
+if ($res_service) {
+    while ($row = mysqli_fetch_assoc($res_service)) {
+        if (!empty($row['layanan'])) {
+            $earnings_by_service[$row['layanan']] = (int)$row['total'];
+        }
+    }
+}
+
+// Fetch chart data: Transactions by Status
+$trans_by_status = ['Baru' => 0, 'Proses' => 0, 'Selesai' => 0, 'Diambil' => 0];
+$res_status = mysqli_query($conn, "SELECT status, COUNT(*) as count FROM transaksi GROUP BY status");
+if ($res_status) {
+    while ($row = mysqli_fetch_assoc($res_status)) {
+        $st = $row['status'] ?: 'Baru';
+        $trans_by_status[$st] = (int)$row['count'];
+    }
+}
+
 $pageTitle = 'Dashboard';
 include 'includes/header.php';
 include 'includes/navbar.php';
@@ -143,6 +164,40 @@ include 'includes/navbar.php';
         </div>
     </div>
 
+    <!-- CHARTS SECTION (START BOOTSTRAP SB ADMIN 2 TEMPLATE MATCH) -->
+    <div class="dashboard-grid" style="margin-top: 30px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+        
+        <!-- SB Admin 2 Style Card - Earnings Overview (Line Chart) -->
+        <div class="dashboard-card" style="margin-bottom: 0; padding: 0; overflow: hidden; border-radius: 8px; border: 1px solid var(--border-color); box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15); background-color: var(--card-bg);">
+            <div style="background-color: var(--bg-light); padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+                <h6 style="margin: 0; font-weight: 700; color: #4e73df; font-size: 16px; letter-spacing: -0.2px;">
+                    Earnings Overview
+                </h6>
+                <div style="cursor: pointer; padding: 4px 8px;">
+                    <i class="fa-solid fa-ellipsis-vertical" style="color: #cbd5e1; font-size: 14px;"></i>
+                </div>
+            </div>
+            <div style="padding: 20px; position: relative; height: 340px; width: 100%;">
+                <canvas id="earningsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- SB Admin 2 Style Card - Revenue Sources (Donut Chart) -->
+        <div class="dashboard-card" style="margin-bottom: 0; padding: 0; overflow: hidden; border-radius: 8px; border: 1px solid var(--border-color); box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15); background-color: var(--card-bg);">
+            <div style="background-color: var(--bg-light); padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+                <h6 style="margin: 0; font-weight: 700; color: #4e73df; font-size: 16px; letter-spacing: -0.2px;">
+                    Revenue Sources
+                </h6>
+                <div style="cursor: pointer; padding: 4px 8px;">
+                    <i class="fa-solid fa-ellipsis-vertical" style="color: #cbd5e1; font-size: 14px;"></i>
+                </div>
+            </div>
+            <div style="padding: 20px; position: relative; height: 340px; width: 100%;">
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
     <!-- SERVICES CARDS -->
     <div style="margin-top: 40px;">
         <h2 style="font-size: 22px; font-weight: 800; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
@@ -179,5 +234,160 @@ include 'includes/navbar.php';
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // SB Admin 2 Helper - Currency Formatter
+    function number_format(number) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+    }
+
+    const serviceLabels = <?= json_encode(array_keys($earnings_by_service)) ?>;
+    const serviceData = <?= json_encode(array_values($earnings_by_service)) ?>;
+
+    const getThemeColors = () => {
+        const isDark = document.body.classList.contains('dark-mode');
+        return {
+            textColor: isDark ? '#f8fafc' : '#858796',
+            gridColor: isDark ? '#334155' : '#eaecf4'
+        };
+    };
+
+    let colors = getThemeColors();
+
+    // 1. SB Admin 2 Style - Area Line Chart (Earnings Overview)
+    const earningsCtx = document.getElementById('earningsChart').getContext('2d');
+    
+    // Create gradient fill matching SB Admin 2
+    let gradient = earningsCtx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, 'rgba(78, 115, 223, 0.25)');
+    gradient.addColorStop(1, 'rgba(78, 115, 223, 0.0)');
+
+    const earningsChart = new Chart(earningsCtx, {
+        type: 'line',
+        data: {
+            labels: serviceLabels.length > 0 ? serviceLabels : ['Belum Ada'],
+            datasets: [{
+                label: 'Total Pendapatan',
+                data: serviceData.length > 0 ? serviceData : [0],
+                lineTension: 0.35,
+                tension: 0.35,
+                backgroundColor: gradient,
+                borderColor: '#4e73df',
+                borderWidth: 3,
+                pointRadius: 4,
+                pointBackgroundColor: '#4e73df',
+                pointBorderColor: '#ffffff',
+                pointHoverRadius: 7,
+                pointHoverBackgroundColor: '#2e59d9',
+                pointHoverBorderColor: '#ffffff',
+                pointHitRadius: 10,
+                pointBorderWidth: 2,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgb(255,255,255)',
+                    titleColor: '#6e707e',
+                    bodyColor: '#858796',
+                    borderColor: '#dddfeb',
+                    borderWidth: 1,
+                    padding: 12,
+                    displayColors: false,
+                    callbacks: {
+                        label: function(context) {
+                            return 'Pendapatan: ' + number_format(context.raw);
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: colors.textColor }
+                },
+                y: {
+                    beginAtZero: true,
+                    min: 0,
+                    grid: { color: colors.gridColor, borderDash: [2], drawBorder: false },
+                    ticks: {
+                        maxTicksLimit: 5,
+                        color: colors.textColor,
+                        callback: function(value) {
+                            return 'Rp ' + (value >= 1000 ? (value / 1000) + 'rb' : value);
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // 2. SB Admin 2 Style - Donut Chart (Revenue Sources)
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    const statusLabels = <?= json_encode(array_keys($trans_by_status)) ?>;
+    const statusData = <?= json_encode(array_values($trans_by_status)) ?>;
+
+    // SB Admin 2 Palette: Primary Blue, Warning Yellow, Success Green, Info Cyan
+    const sbAdminColors = ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e'];
+    const sbAdminHoverColors = ['#2e59d9', '#17a673', '#2c9faf', '#dda20a'];
+
+    const statusChart = new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusData,
+                backgroundColor: sbAdminColors,
+                hoverBackgroundColor: sbAdminHoverColors,
+                hoverBorderColor: 'rgba(234, 236, 244, 1)',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '80%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: colors.textColor,
+                        padding: 20,
+                        usePointStyle: true,
+                        pointStyle: 'circle'
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgb(255,255,255)',
+                    titleColor: '#6e707e',
+                    bodyColor: '#858796',
+                    borderColor: '#dddfeb',
+                    borderWidth: 1,
+                    padding: 12
+                }
+            }
+        }
+    });
+
+    // Dynamic Updates on Theme Change
+    window.addEventListener('themeChanged', function() {
+        const newColors = getThemeColors();
+        earningsChart.options.scales.x.ticks.color = newColors.textColor;
+        earningsChart.options.scales.y.ticks.color = newColors.textColor;
+        earningsChart.options.scales.y.grid.color = newColors.gridColor;
+        earningsChart.update();
+
+        statusChart.options.plugins.legend.labels.color = newColors.textColor;
+        statusChart.update();
+    });
+});
+</script>
+
 
 <?php include 'includes/footer.php'; ?>

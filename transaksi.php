@@ -18,20 +18,112 @@ if (isset($_POST['simpan'])) {
     $total = $berat * ($harga[$layanan] ?? 7000);
     $id = (int)$_POST['id'];
 
+    // Fetch customer's email
+    $email_stmt = mysqli_prepare($conn, "SELECT email FROM pelanggan WHERE nama = ?");
+    mysqli_stmt_bind_param($email_stmt, "s", $nama);
+    mysqli_stmt_execute($email_stmt);
+    $email_res = mysqli_stmt_get_result($email_stmt);
+    $customer_email = null;
+    if ($email_res && mysqli_num_rows($email_res) > 0) {
+        $c_row = mysqli_fetch_assoc($email_res);
+        $customer_email = $c_row['email'];
+    }
+
     if ($id > 0) {
+        // Fetch old status before updating
+        $old_status = 'Baru';
+        $check_old = mysqli_query($conn, "SELECT status FROM transaksi WHERE id = $id");
+        if ($check_old && mysqli_num_rows($check_old) > 0) {
+            $old_data = mysqli_fetch_assoc($check_old);
+            $old_status = $old_data['status'] ?: 'Baru';
+        }
+
         $stmt = mysqli_prepare($conn, "UPDATE transaksi SET nama_pelanggan = ?, layanan = ?, berat = ?, total = ?, status = ? WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "ssddsi", $nama, $layanan, $berat, $total, $status, $id);
         $ok = mysqli_stmt_execute($stmt);
-        $_SESSION['flash'] = $ok 
-            ? ['type' => 'success', 'message' => 'Transaksi berhasil diperbarui.'] 
-            : ['type' => 'error', 'message' => 'Gagal memperbarui transaksi: ' . mysqli_error($conn)];
+        
+        if ($ok) {
+            $_SESSION['flash'] = ['type' => 'success', 'message' => 'Transaksi berhasil diperbarui.'];
+            include_once 'includes/mail_helper.php';
+
+            // 1. Kirim email notifikasi ke pelanggan jika status berubah
+            if (!empty($customer_email) && strtolower($old_status) !== strtolower($status)) {
+                $subject_pelanggan = "Pembaruan Status Cucian Laundry";
+                $body_pelanggan = "Halo " . htmlspecialchars($nama) . ",<br><br>Status cucian Anda dengan layanan <strong>" . htmlspecialchars($layanan) . "</strong> telah berubah dari <strong>" . htmlspecialchars($old_status) . "</strong> menjadi <strong>" . htmlspecialchars($status) . "</strong>.<br><br>Terima kasih telah memercayakan cucian Anda kepada kami!<br><br>Salam,<br>Sistem Laundry Modern";
+                send_laundry_email($customer_email, $subject_pelanggan, $body_pelanggan);
+            }
+
+            // 2. Kirim email notifikasi ke operator/admin yang sedang login
+            $operator_email = $_SESSION['user_email'] ?? '';
+            if (!empty($operator_email)) {
+                $subject_operator = "[Sistem Laundry] Transaksi Diperbarui - " . htmlspecialchars($nama);
+                $body_operator = "
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;'>
+                        <div style='background: #4f46e5; padding: 20px; border-radius: 10px 10px 0 0;'>
+                            <h2 style='color: white; margin: 0;'>&#x1F4DD; Transaksi Diperbarui</h2>
+                        </div>
+                        <div style='background: #f8fafc; padding: 25px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 10px 10px;'>
+                            <p>Halo <strong>" . htmlspecialchars($_SESSION['username']) . "</strong>,</p>
+                            <p>Transaksi berikut telah berhasil <strong>diperbarui</strong> oleh Anda:</p>
+                            <table style='width: 100%; border-collapse: collapse; margin: 15px 0;'>
+                                <tr style='background: #e0e7ff;'><td style='padding: 10px; font-weight: bold; width: 40%;'>Nama Pelanggan</td><td style='padding: 10px;'>" . htmlspecialchars($nama) . "</td></tr>
+                                <tr><td style='padding: 10px; font-weight: bold; background: #f1f5f9;'>Layanan</td><td style='padding: 10px; background: #f1f5f9;'>" . htmlspecialchars($layanan) . "</td></tr>
+                                <tr style='background: white;'><td style='padding: 10px; font-weight: bold;'>Berat</td><td style='padding: 10px;'>" . htmlspecialchars($berat) . " Kg</td></tr>
+                                <tr><td style='padding: 10px; font-weight: bold; background: #f1f5f9;'>Total Harga</td><td style='padding: 10px; background: #f1f5f9;'><strong>Rp " . number_format($total, 0, ',', '.') . "</strong></td></tr>
+                                <tr style='background: white;'><td style='padding: 10px; font-weight: bold;'>Status Lama</td><td style='padding: 10px;'>" . htmlspecialchars($old_status) . "</td></tr>
+                                <tr><td style='padding: 10px; font-weight: bold; background: #dcfce7;'>Status Baru</td><td style='padding: 10px; background: #dcfce7;'><strong style='color: #16a34a;'>" . htmlspecialchars($status) . "</strong></td></tr>
+                            </table>
+                            <p style='color: #64748b; font-size: 13px;'>Email ini dikirim otomatis oleh Sistem Laundry Modern.</p>
+                        </div>
+                    </div>";
+                send_laundry_email($operator_email, $subject_operator, $body_operator);
+            }
+        } else {
+            $_SESSION['flash'] = ['type' => 'error', 'message' => 'Gagal memperbarui transaksi: ' . mysqli_error($conn)];
+        }
     } else {
         $stmt = mysqli_prepare($conn, "INSERT INTO transaksi (nama_pelanggan, layanan, berat, total, status) VALUES (?, ?, ?, ?, ?)");
         mysqli_stmt_bind_param($stmt, "ssdds", $nama, $layanan, $berat, $total, $status);
         $ok = mysqli_stmt_execute($stmt);
-        $_SESSION['flash'] = $ok 
-            ? ['type' => 'success', 'message' => 'Transaksi baru berhasil ditambahkan.'] 
-            : ['type' => 'error', 'message' => 'Gagal menambahkan transaksi: ' . mysqli_error($conn)];
+        
+        if ($ok) {
+            $_SESSION['flash'] = ['type' => 'success', 'message' => 'Transaksi baru berhasil ditambahkan.'];
+            include_once 'includes/mail_helper.php';
+
+            // 1. Kirim email notifikasi ke pelanggan
+            if (!empty($customer_email)) {
+                $subject_pelanggan = "Transaksi Laundry Baru Terdaftar";
+                $body_pelanggan = "Halo " . htmlspecialchars($nama) . ",<br><br>Transaksi laundry Anda telah berhasil didaftarkan.<br><br>Detail Transaksi:<br>- Layanan: <strong>" . htmlspecialchars($layanan) . "</strong><br>- Berat: <strong>" . htmlspecialchars($berat) . " Kg</strong><br>- Total Harga: <strong>Rp " . number_format($total, 0, ',', '.') . "</strong><br>- Status: <strong>" . htmlspecialchars($status) . "</strong><br><br>Kami akan memproses cucian Anda dan memberi tahu jika ada pembaruan status.<br><br>Salam,<br>Sistem Laundry Modern";
+                send_laundry_email($customer_email, $subject_pelanggan, $body_pelanggan);
+            }
+
+            // 2. Kirim email notifikasi ke operator/admin yang sedang login
+            $operator_email = $_SESSION['user_email'] ?? '';
+            if (!empty($operator_email)) {
+                $subject_operator = "[Sistem Laundry] Transaksi Baru - " . htmlspecialchars($nama);
+                $body_operator = "
+                    <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;'>
+                        <div style='background: #4f46e5; padding: 20px; border-radius: 10px 10px 0 0;'>
+                            <h2 style='color: white; margin: 0;'>&#x2705; Transaksi Baru Ditambahkan</h2>
+                        </div>
+                        <div style='background: #f8fafc; padding: 25px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 10px 10px;'>
+                            <p>Halo <strong>" . htmlspecialchars($_SESSION['username']) . "</strong>,</p>
+                            <p>Transaksi baru berikut telah berhasil <strong>ditambahkan</strong> oleh Anda:</p>
+                            <table style='width: 100%; border-collapse: collapse; margin: 15px 0;'>
+                                <tr style='background: #e0e7ff;'><td style='padding: 10px; font-weight: bold; width: 40%;'>Nama Pelanggan</td><td style='padding: 10px;'>" . htmlspecialchars($nama) . "</td></tr>
+                                <tr><td style='padding: 10px; font-weight: bold; background: #f1f5f9;'>Layanan</td><td style='padding: 10px; background: #f1f5f9;'>" . htmlspecialchars($layanan) . "</td></tr>
+                                <tr style='background: white;'><td style='padding: 10px; font-weight: bold;'>Berat</td><td style='padding: 10px;'>" . htmlspecialchars($berat) . " Kg</td></tr>
+                                <tr><td style='padding: 10px; font-weight: bold; background: #f1f5f9;'>Total Harga</td><td style='padding: 10px; background: #f1f5f9;'><strong>Rp " . number_format($total, 0, ',', '.') . "</strong></td></tr>
+                                <tr style='background: white;'><td style='padding: 10px; font-weight: bold;'>Status</td><td style='padding: 10px;'><strong>" . htmlspecialchars($status) . "</strong></td></tr>
+                            </table>
+                            <p style='color: #64748b; font-size: 13px;'>Email ini dikirim otomatis oleh Sistem Laundry Modern.</p>
+                        </div>
+                    </div>";
+                send_laundry_email($operator_email, $subject_operator, $body_operator);
+            }
+        } else {
+            $_SESSION['flash'] = ['type' => 'error', 'message' => 'Gagal menambahkan transaksi: ' . mysqli_error($conn)];
+        }
     }
     header("Location: transaksi.php");
     exit();
@@ -188,8 +280,9 @@ include 'includes/navbar.php';
                     <td>Rp <?= number_format($d['total'], 0, ',', '.') ?></td>
                     <td><span class="badge <?= $status_class ?>"><?= $status ?></span></td>
                     <td>
+                        <a href="#" onclick="showQRCode(<?= $d['id'] ?>, '<?= htmlspecialchars($d['nama_pelanggan']) ?>'); return false;" class="btn btn-primary" style="padding: 6px 10px; background-color: #6366f1;"><i class="fa-solid fa-qrcode"></i></a>
                         <a href="?edit=<?= $d['id'] ?>" class="btn btn-warning" style="padding: 6px 10px;"><i class="fa-solid fa-pen"></i></a>
-                        <a href="#" onclick="confirmHapus(<?= $d['id'] ?>)" class="btn btn-danger" style="padding: 6px 10px;"><i class="fa-solid fa-trash"></i></a>
+                        <a href="#" onclick="confirmHapus(<?= $d['id'] ?>); return false;" class="btn btn-danger" style="padding: 6px 10px;"><i class="fa-solid fa-trash"></i></a>
                     </td>
                 </tr>
             <?php 
@@ -231,6 +324,35 @@ function confirmHapus(id) {
     }).then((result) => {
         if (result.isConfirmed) {
             window.location.href = "?hapus=" + id;
+        }
+    });
+}
+
+function showQRCode(id, nama) {
+    const url = window.location.origin + '/uts-project-andi/lacak.php?id=' + id;
+    const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(url);
+    
+    Swal.fire({
+        title: 'QR Code Pelacakan',
+        html: `
+            <div style="text-align: center; margin: 15px 0;">
+                <img src="${qrApi}" alt="QR Code" style="border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; background: white;" />
+                <p style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">
+                    Scan QR ini untuk melacak status transaksi <strong>${nama}</strong> (ID: ${id})
+                </p>
+                <div style="margin-top: 15px; font-size: 13px; word-break: break-all; font-family: monospace; background: var(--bg-light); padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--text-dark);">
+                    ${url}
+                </div>
+            </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tautan',
+        cancelButtonText: 'Tutup',
+        confirmButtonColor: '#4f46e5',
+        cancelButtonColor: '#64748b'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.open(url, '_blank');
         }
     });
 }

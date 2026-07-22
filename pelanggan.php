@@ -29,6 +29,7 @@ if (isset($_POST['simpan'])) {
     $nama = trim($_POST['nama']);
     $alamat = trim($_POST['alamat']);
     $no_tlpn = trim($_POST['no_tlpn']);
+    $email = trim($_POST['email']);
 
     if (empty($nama) || empty($alamat)) {
         $_SESSION['flash'] = ['type' => 'error', 'message' => 'Nama dan Alamat harus diisi.'];
@@ -37,8 +38,8 @@ if (isset($_POST['simpan'])) {
     }
 
     if (empty($id)) {
-        $stmt = mysqli_prepare($conn, "INSERT INTO pelanggan(nama, alamat, no_tlpn) VALUES (?, ?, ?)");
-        mysqli_stmt_bind_param($stmt, "sss", $nama, $alamat, $no_tlpn);
+        $stmt = mysqli_prepare($conn, "INSERT INTO pelanggan(nama, alamat, no_tlpn, email) VALUES (?, ?, ?, ?)");
+        mysqli_stmt_bind_param($stmt, "ssss", $nama, $alamat, $no_tlpn, $email);
         $ok = mysqli_stmt_execute($stmt);
 
         $_SESSION['flash'] = $ok
@@ -46,8 +47,8 @@ if (isset($_POST['simpan'])) {
             : ['type' => 'error', 'message' => 'Gagal menambahkan data: ' . mysqli_error($conn)];
     } else {
         $id = (int)$id;
-        $stmt = mysqli_prepare($conn, "UPDATE pelanggan SET nama = ?, alamat = ?, no_tlpn = ? WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "sssi", $nama, $alamat, $no_tlpn, $id);
+        $stmt = mysqli_prepare($conn, "UPDATE pelanggan SET nama = ?, alamat = ?, no_tlpn = ?, email = ? WHERE id = ?");
+        mysqli_stmt_bind_param($stmt, "ssssi", $nama, $alamat, $no_tlpn, $email, $id);
         $ok = mysqli_stmt_execute($stmt);
 
         $_SESSION['flash'] = $ok
@@ -101,10 +102,11 @@ include 'includes/navbar.php';
         <thead>
             <tr>
                 <th style="width: 6%;">No</th>
-                <th style="text-align: left; width: 25%;">Nama</th>
+                <th style="text-align: left; width: 20%;">Nama</th>
                 <th style="text-align: left;">Alamat</th>
-                <th style="width: 20%;">No Telepon</th>
-                <th style="width: 15%;">Aksi</th>
+                <th style="text-align: left; width: 20%;">Email</th>
+                <th style="width: 15%;">No Telepon</th>
+                <th style="width: 14%;">Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -117,13 +119,15 @@ include 'includes/navbar.php';
                     <td><?= $no++ ?></td>
                     <td style="text-align: left; font-weight: 600;"><?= htmlspecialchars($row['nama']) ?></td>
                     <td style="text-align: left;"><?= htmlspecialchars($row['alamat']) ?></td>
+                    <td><?= htmlspecialchars($row['email'] ?: '-') ?></td>
                     <td><?= htmlspecialchars($row['no_tlpn'] ?: '-') ?></td>
                     <td>
                         <a href="#" onclick="bukaEdit(
                             '<?= htmlspecialchars($row['id'], ENT_QUOTES) ?>',
                             '<?= htmlspecialchars($row['nama'], ENT_QUOTES) ?>',
                             '<?= htmlspecialchars($row['alamat'], ENT_QUOTES) ?>',
-                            '<?= htmlspecialchars($row['no_tlpn'], ENT_QUOTES) ?>'
+                            '<?= htmlspecialchars($row['no_tlpn'], ENT_QUOTES) ?>',
+                            '<?= htmlspecialchars($row['email'], ENT_QUOTES) ?>'
                         ); return false;" class="btn btn-warning" style="padding: 6px 10px;"><i class="fa-solid fa-pen"></i></a>
                         <a href="#" onclick="confirmHapus(<?= $row['id'] ?>); return false;" class="btn btn-danger" style="padding: 6px 10px;"><i class="fa-solid fa-trash"></i></a>
                     </td>
@@ -160,6 +164,9 @@ include 'includes/navbar.php';
                 <label class="form-label">Nomor Telepon</label>
                 <input type="text" name="no_tlpn" id="inputTlpn" placeholder="Contoh: 08123456789">
 
+                <label class="form-label">Email Pelanggan</label>
+                <input type="email" name="email" id="inputEmail" placeholder="Contoh: pelanggan@example.com" style="width: 100%; padding: 12px 16px; margin-bottom: 18px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 15px; background-color: var(--input-bg); color: var(--text-dark);">
+
                 <div class="modal-actions">
                     <button type="button" class="modal-btn modal-btn-cancel" onclick="tutupModal()">Batal</button>
                     <button type="submit" name="simpan" class="modal-btn modal-btn-primary" id="btnSimpan">Simpan</button>
@@ -175,16 +182,18 @@ function bukaTambah() {
     document.getElementById('inputNama').value = '';
     document.getElementById('inputAlamat').value = '';
     document.getElementById('inputTlpn').value = '';
+    document.getElementById('inputEmail').value = '';
     document.getElementById('formTitle').innerText = 'Tambah Data Pelanggan';
     document.getElementById('btnSimpan').innerText = 'Simpan';
     document.getElementById('formModal').classList.add('show');
 }
 
-function bukaEdit(id, nama, alamat, no_tlpn) {
+function bukaEdit(id, nama, alamat, no_tlpn, email) {
     document.getElementById('inputId').value = id;
     document.getElementById('inputNama').value = nama;
     document.getElementById('inputAlamat').value = alamat;
     document.getElementById('inputTlpn').value = no_tlpn;
+    document.getElementById('inputEmail').value = email;
     document.getElementById('formTitle').innerText = 'Edit Data Pelanggan';
     document.getElementById('btnSimpan').innerText = 'Update';
     document.getElementById('formModal').classList.add('show');

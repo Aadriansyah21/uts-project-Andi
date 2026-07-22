@@ -13,28 +13,47 @@ if (isset($_SESSION['flash'])) {
 $loginSuccess = false;
 
 if (isset($_POST['login'])) {
-    $username = trim($_POST['username']);
-    $password = trim($_POST['password']);
+    $username_input = trim($_POST['username']);
+    $password       = trim($_POST['password']);
 
-    $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE username = ?");
-    mysqli_stmt_bind_param($stmt, "s", $username);
+    // Izinkan login dengan username ATAU email
+    $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE username = ? OR email = ? LIMIT 1");
+    if (!$stmt) {
+        // Fallback: database lama belum punya kolom email — cari by username saja
+        $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE username = ? LIMIT 1");
+        mysqli_stmt_bind_param($stmt, "s", $username_input);
+    } else {
+        mysqli_stmt_bind_param($stmt, "ss", $username_input, $username_input);
+    }
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
 
     if (mysqli_num_rows($result) > 0) {
-        $data = mysqli_fetch_assoc($result);
+        $data     = mysqli_fetch_assoc($result);
+        $username = $data['username']; // Pakai username asli dari DB
 
         if (password_verify($password, $data['password'])) {
-            $_SESSION['login'] = true;
-            $_SESSION['username'] = $username;
+            if (isset($data['email_verified']) && $data['email_verified'] == 0) {
+                $alert = ['type' => 'error', 'message' => 'Akun Anda belum diverifikasi. Silakan periksa email Anda untuk memverifikasinya.'];
+            } else {
+                $_SESSION['login']      = true;
+                $_SESSION['username']   = $username;
+                $_SESSION['user_email'] = $data['email'] ?? '';
 
-            $loginSuccess = true;
-            $alert = ['type' => 'success', 'message' => 'Login berhasil! Mengalihkan ke dashboard...'];
+                // Set flag to send login notification asynchronously on dashboard
+                if (!empty($data['email'])) {
+                    $_SESSION['send_login_notification'] = true;
+                    $_SESSION['login_method'] = 'Username & Password';
+                }
+
+                $loginSuccess = true;
+                $alert = ['type' => 'success', 'message' => 'Login berhasil! Mengalihkan ke dashboard...'];
+            }
         } else {
             $alert = ['type' => 'error', 'message' => 'Password salah.'];
         }
     } else {
-        $alert = ['type' => 'error', 'message' => 'Username tidak ditemukan.'];
+        $alert = ['type' => 'error', 'message' => 'Username atau email tidak ditemukan.'];
     }
 }
 
@@ -53,7 +72,10 @@ include 'includes/header.php';
         <input type="text" name="username" placeholder="Username" value="<?= isset($username) ? htmlspecialchars($username) : '' ?>" required>
         <input type="password" name="password" placeholder="Password" required>
         <button type="submit" name="login"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
-        <a href="register.php">Belum punya akun? Daftar</a>
+        <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 14px;">
+            <a href="register.php" style="margin-top: 0;">Daftar Akun Baru</a>
+            <a href="forgot_password.php" style="margin-top: 0; color: var(--text-muted);">Lupa Password?</a>
+        </div>
     </form>
 
     <div style="display: flex; align-items: center; margin: 20px 0; color: var(--text-muted);">
@@ -146,5 +168,4 @@ function handleCustomGoogleClick() {
 </script>
 <?php endif; ?>
 
-</body>
-</html>
+<?php include 'includes/footer.php'; ?>

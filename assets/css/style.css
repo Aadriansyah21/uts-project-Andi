@@ -12,6 +12,11 @@
     --text-muted: #64748b;          /* Slate 500 */
     --border-color: #e2e8f0;        /* Slate 200 */
     
+    --card-bg: #ffffff;
+    --input-bg: #ffffff;
+    --th-bg: #f8fafc;
+    --tr-hover-bg: #f8fafc;
+    
     /* Status Colors */
     --status-baru-bg: #f1f5f9;
     --status-baru-text: #475569;
@@ -28,6 +33,18 @@
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
     --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+body.dark-mode {
+    --bg-light: #0f172a;            /* Slate 900 */
+    --text-dark: #f8fafc;           /* Slate 50 */
+    --text-muted: #94a3b8;          /* Slate 400 */
+    --border-color: #334155;        /* Slate 700 */
+    --card-bg: #1e293b;             /* Slate 800 */
+    --input-bg: #0f172a;            /* Slate 900 */
+    --th-bg: #1e293b;               /* Slate 800 */
+    --tr-hover-bg: #1e293b;         /* Slate 800 */
+}
+
 
 * {
     margin: 0;
@@ -47,7 +64,7 @@ body {
 
 /* NAVBAR */
 .navbar {
-    background-color: #ffffff;
+    background-color: var(--card-bg);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
@@ -229,7 +246,7 @@ body {
 }
 
 .layanan-box {
-    background: white;
+    background: var(--card-bg);
     border-radius: 20px;
     overflow: hidden;
     box-shadow: var(--shadow-md);
@@ -272,7 +289,7 @@ body {
 }
 
 .tentang {
-    background-color: white;
+    background-color: var(--card-bg);
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
     padding: 60px 24px;
@@ -308,7 +325,7 @@ body {
 }
 
 .stat-card {
-    background: white;
+    background: var(--card-bg);
     padding: 24px;
     border-radius: 16px;
     border: 1px solid var(--border-color);
@@ -361,7 +378,7 @@ body {
 }
 
 .dashboard-card {
-    background: white;
+    background: var(--card-bg);
     border-radius: 16px;
     border: 1px solid var(--border-color);
     padding: 24px;
@@ -387,7 +404,7 @@ body {
 }
 
 .layanan-card {
-    background: white;
+    background: var(--card-bg);
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--border-color);
@@ -443,7 +460,7 @@ body {
 .box, .login-box {
     max-width: 440px;
     width: 90%;
-    background: white;
+    background: var(--card-bg);
     margin: 60px auto;
     padding: 40px;
     border-radius: 20px;
@@ -479,11 +496,11 @@ body {
     width: 100%;
     padding: 12px 16px;
     margin-bottom: 18px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     font-size: 15px;
     transition: var(--transition-smooth);
-    background-color: #fff;
+    background-color: var(--input-bg);
     color: var(--text-dark);
 }
 
@@ -538,7 +555,7 @@ table, .transaksi-table {
     border-collapse: separate;
     border-spacing: 0;
     margin-top: 20px;
-    background: white;
+    background: var(--card-bg);
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border-color);
@@ -546,7 +563,7 @@ table, .transaksi-table {
 }
 
 table th, .transaksi-table th {
-    background: #f8fafc;
+    background: var(--th-bg);
     color: var(--text-dark);
     padding: 16px 20px;
     font-weight: 700;
@@ -572,7 +589,7 @@ table tr {
 }
 
 table tr:hover {
-    background-color: #f8fafc;
+    background-color: var(--tr-hover-bg);
 }
 
 /* BTN CLASSES */
@@ -650,7 +667,7 @@ table tr:hover {
 }
 
 .transaksi-card {
-    background: white;
+    background: var(--card-bg);
     padding: 24px;
     border-radius: 16px;
     border: 1px solid var(--border-color);
@@ -671,7 +688,7 @@ table tr:hover {
 
 /* FOOTER */
 .main-footer {
-    background-color: white;
+    background-color: var(--card-bg);
     border-top: 1px solid var(--border-color);
     padding: 20px 24px;
     text-align: center;
@@ -697,7 +714,7 @@ table tr:hover {
 }
 
 .detail-box {
-    background: white;
+    background: var(--card-bg);
     border-radius: 16px;
     box-shadow: var(--shadow-lg);
     width: 90%;
@@ -707,7 +724,7 @@ table tr:hover {
 }
 
 .detail-header {
-    background: #f8fafc;
+    background: var(--th-bg);
     border-bottom: 1px solid var(--border-color);
     padding: 20px 24px;
     display: flex;
@@ -795,7 +812,7 @@ table tr:hover {
         position: absolute;
         top: 100%;
         left: 0;
-        background: white;
+        background: var(--card-bg);
         border-bottom: 1px solid var(--border-color);
         padding: 16px 24px;
         gap: 12px;
