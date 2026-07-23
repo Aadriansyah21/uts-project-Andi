@@ -36,11 +36,9 @@ if (isset($_POST['register'])) {
             $insert = mysqli_stmt_execute($insertStmt);
 
             if ($insert) {
-                // Kirim email verifikasi (simulasi)
+                // Kirim email verifikasi
                 include 'includes/mail_helper.php';
-                $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
-                $host = $_SERVER['HTTP_HOST'];
-                $verifyLink = $protocol . $host . "/uts-project-andi/verify.php?token=" . $token;
+                $verifyLink = BASE_URL . "verify.php?token=" . $token;
                 $subject = "Verifikasi Akun Laundry";
                 $body = "Halo " . htmlspecialchars($username) . ",<br><br>Terima kasih telah mendaftar di Sistem Laundry. Silakan klik link di bawah ini untuk memverifikasi akun Anda:<br><br><a href='" . $verifyLink . "' style='display: inline-block; padding: 10px 20px; background-color: #4f46e5; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;'>Verifikasi Akun</a><br><br>Atau buka link berikut:<br>" . $verifyLink . "<br><br>Salam,<br>Sistem Laundry Modern";
                 

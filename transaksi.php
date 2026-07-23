@@ -329,7 +329,7 @@ function confirmHapus(id) {
 }
 
 function showQRCode(id, nama) {
-    const url = window.location.origin + '/uts-project-andi/lacak.php?id=' + id;
+    const url = '<?= BASE_URL ?>lacak.php?id=' + id;
     const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(url);
     
     Swal.fire({

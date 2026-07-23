@@ -17,9 +17,7 @@ if (isset($_POST['kirim_nota_email']) && $transaksi) {
     if (filter_var($target_email, FILTER_VALIDATE_EMAIL)) {
         include_once 'includes/mail_helper.php';
         
-        // Build the current tracking URL
-        $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
-        $tracking_url = $protocol . "://" . $_SERVER['HTTP_HOST'] . "/uts-project-andi/lacak.php?id=" . $transaksi['id'];
+        $tracking_url = BASE_URL . "lacak.php?id=" . $transaksi['id'];
         
         $status = $transaksi['status'] ?: 'Baru';
         $subject = "Detail Nota & Status Laundry #" . $transaksi['id'];

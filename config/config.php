@@ -5,12 +5,23 @@ date_default_timezone_set('Asia/Jakarta');
 mysqli_report(MYSQLI_REPORT_OFF);
 
 // =========================================================================
-// KONFIGURASI DATABASE INFINITYFREE
+// KONFIGURASI DATABASE (AUTO-DETECT LOCALHOST vs INFINITYFREE)
 // =========================================================================
-$db_host = "sql304.infinityfree.com";
-$db_user = "if0_42469017"; // Username MySQL InfinityFree Anda
-$db_pass = "adrian211806";
-$db_name = "if0_42469017_db_laudry";
+$is_local = (in_array($_SERVER['HTTP_HOST'] ?? '', ['localhost', '127.0.0.1']) || str_starts_with($_SERVER['HTTP_HOST'] ?? '', 'localhost:'));
+
+if ($is_local) {
+    // Setting untuk XAMPP / Localhost
+    $db_host = "localhost";
+    $db_user = "root";
+    $db_pass = "";
+    $db_name = "db_laudry";
+} else {
+    // Setting untuk Hosting InfinityFree
+    $db_host = "sql304.infinityfree.com";
+    $db_user = "if0_42469017";
+    $db_pass = "adrian211806";
+    $db_name = "if0_42469017_db_laudry";
+}
 
 $conn = @mysqli_connect($db_host, $db_user, $db_pass, $db_name);
 
@@ -40,4 +51,11 @@ define('SMTP_USER', 'andiadrian890@gmail.com');
 define('SMTP_PASS', 'nkko qkqt qbnl saen'); // App Password Gmail
 define('SMTP_FROM', 'andiadrian890@gmail.com');
 define('SMTP_FROM_NAME', 'Sistem Laundry Modern');
+
+// Dynamic Base URL Detection (works on localhost & InfinityFree hosting)
+$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)) ? "https://" : "http://";
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$dir = dirname($_SERVER['SCRIPT_NAME'] ?? '');
+$baseDir = ($dir === '/' || $dir === '\\') ? '' : rtrim(str_replace('\\', '/', $dir), '/');
+define('BASE_URL', $protocol . $host . $baseDir . '/');
 ?>

@@ -3,8 +3,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Load Composer autoloader
-require_once __DIR__ . '/../vendor/autoload.php';
+// Load Composer autoloader safely if present
+$autoload_path = __DIR__ . '/../vendor/autoload.php';
+if (file_exists($autoload_path)) {
+    require_once $autoload_path;
+}
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -23,6 +26,7 @@ function send_laundry_email($to, $subject, $body) {
 
     $is_smtp_configured = true;
     if (
+        !class_exists('PHPMailer\PHPMailer\PHPMailer') ||
         !defined('SMTP_USER') || empty(SMTP_USER) ||
         !defined('SMTP_PASS') || empty(SMTP_PASS) ||
         strpos(SMTP_PASS, 'ISI_APP_PASSWORD') !== false ||
@@ -32,14 +36,15 @@ function send_laundry_email($to, $subject, $body) {
     }
 
     if ($is_smtp_configured) {
-        $mail = new PHPMailer(true);
         try {
+            $mail = new PHPMailer(true);
             // Server settings
             $mail->isSMTP();
             $mail->Host       = SMTP_HOST;
             $mail->SMTPAuth   = true;
             $mail->Username   = SMTP_USER;
             $mail->Password   = SMTP_PASS;
+            $mail->Timeout    = 5; // Prevent long hang on blocked ports
             
             // SMTP Secure configuration
             if (defined('SMTP_PORT') && SMTP_PORT == 465) {
@@ -80,10 +85,10 @@ function send_laundry_email($to, $subject, $body) {
             }
 
             return true;
-        } catch (Exception $e) {
+        } catch (\Throwable $e) {
             // Log SMTP error details to error_log
-            error_log("PHPMailer SMTP Error for recipient $to: " . $mail->ErrorInfo);
-            $_SESSION['email_error'] = "Gagal mengirim email nyata ke $to via SMTP: " . $mail->ErrorInfo;
+            error_log("PHPMailer SMTP Error for recipient $to: " . $e->getMessage());
+            $_SESSION['email_error'] = "Gagal mengirim email via SMTP: " . $e->getMessage();
         }
     }
 

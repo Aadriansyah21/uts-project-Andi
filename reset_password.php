@@ -9,17 +9,26 @@ $user_id = null;
 if (isset($_GET['token']) && !empty($_GET['token'])) {
     $token = $_GET['token'];
     
-    $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE reset_token = ? AND reset_token_expiry > NOW()");
-    mysqli_stmt_bind_param($stmt, "s", $token);
-    mysqli_stmt_execute($stmt);
-    $res = mysqli_stmt_get_result($stmt);
-    
-    if (mysqli_num_rows($res) > 0) {
-        $user = mysqli_fetch_assoc($res);
-        $valid_token = true;
-        $user_id = (int)$user['id'];
-    } else {
-        $alert = ['type' => 'error', 'message' => 'Token reset tidak valid atau telah kedaluwarsa. Silakan ajukan ulang.'];
+    try {
+        $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE reset_token = ? AND reset_token_expiry > NOW()");
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "s", $token);
+            mysqli_stmt_execute($stmt);
+            $res = mysqli_stmt_get_result($stmt);
+            
+            if (mysqli_num_rows($res) > 0) {
+                $user = mysqli_fetch_assoc($res);
+                $valid_token = true;
+                $user_id = (int)$user['id'];
+            } else {
+                $alert = ['type' => 'error', 'message' => 'Token reset tidak valid atau telah kedaluwarsa. Silakan ajukan ulang.'];
+            }
+            mysqli_stmt_close($stmt);
+        } else {
+            $alert = ['type' => 'error', 'message' => 'Token reset tidak valid atau terjadi kesalahan database.'];
+        }
+    } catch (\Throwable $e) {
+        $alert = ['type' => 'error', 'message' => 'Terjadi kesalahan sistem: ' . $e->getMessage()];
     }
 } else {
     $alert = ['type' => 'error', 'message' => 'Token reset tidak ditemukan.'];
@@ -34,16 +43,20 @@ if (isset($_POST['reset_password']) && $valid_token) {
     } elseif ($password !== $confirm_password) {
         $alert = ['type' => 'error', 'message' => 'Konfirmasi password tidak cocok.'];
     } else {
-        $hash = password_hash($password, PASSWORD_DEFAULT);
-        
-        $update = mysqli_query($conn, "UPDATE users SET password = '$hash', reset_token = NULL, reset_token_expiry = NULL WHERE id = $user_id");
-        
-        if ($update) {
-            $_SESSION['flash'] = ['type' => 'success', 'message' => 'Kata sandi berhasil diubah! Silakan login dengan kata sandi baru Anda.'];
-            header("Location: login.php");
-            exit();
-        } else {
-            $alert = ['type' => 'error', 'message' => 'Gagal mengubah kata sandi: ' . mysqli_error($conn)];
+        try {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            
+            $update = mysqli_query($conn, "UPDATE users SET password = '$hash', reset_token = NULL, reset_token_expiry = NULL WHERE id = $user_id");
+            
+            if ($update) {
+                $_SESSION['flash'] = ['type' => 'success', 'message' => 'Kata sandi berhasil diubah! Silakan login dengan kata sandi baru Anda.'];
+                header("Location: login.php");
+                exit();
+            } else {
+                $alert = ['type' => 'error', 'message' => 'Gagal mengubah kata sandi: ' . mysqli_error($conn)];
+            }
+        } catch (\Throwable $e) {
+            $alert = ['type' => 'error', 'message' => 'Gagal menguraikan password baru: ' . $e->getMessage()];
         }
     }
 }
